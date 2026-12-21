@@ -1,0 +1,34 @@
+{
+  "name": "jobhunter-ai",
+  "version": "1.0.0",
+  "description": "Job-application helper for Naukri, LinkedIn Easy Apply and company career pages. Drives YOUR own signed-in Chrome, answers screening questions only from your profile.json, and leaves anything it cannot answer for you.",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "node tools/setup.js",
+    "doctor": "node tools/doctor.js",
+    "test": "node test/answers.test.js",
+    "chrome": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/start-chrome.ps1",
+    "login-check": "node tools/login-check.js",
+    "pending": "node tools/pending.js",
+    "today": "node tools/day-count.js",
+    "naukri:search": "node naukri/search.js",
+    "naukri:filter": "node naukri/filter.js",
+    "naukri:apply": "node naukri/apply.js",
+    "naukri:report": "node naukri/report.js",
+    "linkedin:apply": "node linkedin/apply.js",
+    "linkedin:verify": "node linkedin/verify.js",
+    "linkedin:report": "node linkedin/report.js",
+    "sites:collect": "node linkedin/collect-external.js",
+    "sites:survey": "node company-sites/survey.js",
+    "sites:apply": "node company-sites/apply.js",
+    "sites:report": "node company-sites/report.js",
+    "gmail:list": "node gmail/list.js"
+  },
+  "dependencies": {
+    "playwright-core": "^1.65.1"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "_example": true,
+  "_help": "MADE-UP EXAMPLE. Copy to profile.json (npm run setup does it), replace every value with your own facts, then delete the _example line. The tool answers screening questions ONLY from this file; a question it cannot answer is never guessed, it is written to data/pending-questions-<date>.csv for you. See docs/profile.md for every field.",
+
+  "contact": {
+    "firstName": "Asha",
+    "lastName": "Example",
+    "email": "asha.example@example.com",
+    "phone": "9000000000",
+    "phoneCountryCode": "+91",
+    "linkedin": "https://www.linkedin.com/in/your-linkedin-id",
+    "github": "https://github.com/your-github-id",
+    "website": "",
+    "city": "Bengaluru",
+    "cityAliases": ["bangalore", "bengaluru"],
+    "state": "Karnataka",
+    "country": "India",
+    "gender": "",
+    "salutation": "",
+    "dateOfBirth": ""
+  },
+
+  "work": {
+    "currentCompany": "Example Tech Pvt Ltd",
+    "currentTitle": "Software Engineer",
+    "totalExperienceYears": 4.5,
+    "relevantExperienceYears": 4,
+    "pastEmployers": ["Example Tech", "Sample Soft Solutions"],
+    "primaryStack": ["node", "nest"],
+    "noticePeriodDays": 30,
+    "officialNoticeDays": 30,
+    "lastWorkingDay": "",
+    "individualContributor": true
+  },
+
+  "pay": {
+    "_note": "Yearly pay in lakhs (LPA). expectedText is what goes into a free-text box; expectedLPA is used when a form insists on a number.",
+    "currentLPA": 10,
+    "expectedLPA": 14,
+    "expectedText": "Negotiable"
+  },
+
+  "education": {
+    "degree": "B.Tech",
+    "field": "Computer Science",
+    "college": "Example Institute of Technology",
+    "graduationYear": 2020,
+    "gradePercent": null
+  },
+
+  "location": {
+    "willingToRelocate": true,
+    "relocateTo": ["Hyderabad", "Pune"],
+    "remoteOk": true,
+    "hybridOk": true,
+    "officeOk": true,
+    "sixDayWeekOk": false,
+    "nightShiftOk": false,
+    "inPersonInterviewOk": true
+  },
+
+  "authorization": {
+    "_note": "Countries you may legally work in without a visa, and whether you need visa sponsorship for them.",
+    "countries": ["India"],
+    "needsSponsorship": false
+  },
+
+  "consent": {
+    "_note": "true = tick a plain 'I agree to the privacy policy / terms' box. Marketing, newsletter or data-sharing boxes are never ticked.",
+    "tickPrivacyTerms": true
+  },
+
+  "skills": [
+    { "name": "Node.js", "years": 4, "aliases": ["node", "nodejs", "node js"] },
+    { "name": "Express.js", "years": 4, "aliases": ["express", "expressjs"] },
+    { "name": "JavaScript", "years": 4.5, "aliases": ["js", "es6", "java script"] },
+    { "name": "TypeScript", "years": 3, "aliases": ["ts"] },
+    { "name": "NestJS", "years": 2, "aliases": ["nest", "nest js"] },
+    { "name": "React", "years": 2, "aliases": ["reactjs", "react js", "react.js", "frontend", "front end", "front-end"] },
+    { "name": "Full stack", "years": 2, "aliases": ["fullstack", "full-stack", "mern"] },
+    { "name": "Next.js", "years": 1, "aliases": ["nextjs"] },
+    { "name": "MongoDB", "years": 3, "aliases": ["mongo", "mongo db", "nosql"] },
+    { "name": "MySQL", "years": 2, "aliases": ["sql", "rdbms", "relational databases"] },
+    { "name": "PostgreSQL", "years": 1, "aliases": ["postgres", "postgre sql", "postgresql"] },
+    { "name": "Redis", "years": 1, "aliases": [] },
+    { "name": "AWS", "years": 2, "aliases": ["amazon web services", "aws cloud"] },
+    { "name": "Docker", "years": 1, "aliases": [] },
+    { "name": "Git", "years": 4, "aliases": ["github", "version control"] },
+    { "name": "REST APIs", "years": 4, "aliases": ["rest api", "restful apis", "api development", "apis", "backend", "back end", "back-end", "backend development"] },
+    { "name": "Microservices", "years": 1, "aliases": ["microservice", "micro services"] },
+    { "name": "HTML/CSS", "years": 4, "aliases": ["html", "css", "html5", "css3"] },
+    { "name": "CI/CD", "years": 1, "aliases": ["cicd", "ci cd"] }
+  ],
+
+  "lacks": [
+    "java", "spring", "spring boot", "python", "django", "flask", ".net", "dot net", "c#", "php", "laravel",
+    "angular", "vue", "golang", "ruby", "rails", "scala", "rust", "kotlin", "swift", "ios", "android", "flutter",
+    "react native", "kubernetes", "k8s", "kafka", "azure", "gcp", "google cloud", "terraform", "salesforce", "sap",
+    "machine learning", "ml", "llm", "gen ai", "langchain", "blockchain"
+  ],
+
+  "answers": [
+    { "match": "individual contributor", "answer": "Yes", "note": "work.individualContributor" },
+    { "match": "laptop|internet connection|broadband|wi-?fi", "answer": "Yes" },
+    { "match": "\\breferr(ed|al)\\b.*(employee|someone|anyone|staff)|(employee|someone|anyone|staff).*\\breferr(ed|al)\\b", "answer": "No" },
+    { "match": "overseas citizen of india|\\boci\\b", "answer": "No" },
+    { "match": "proficiency in english|english proficiency|level of english", "answer": "Professional" },
+    { "match": "contract(ual)? (role|position|job|basis)|contract.to.hire|\\bc2h\\b", "answer": "Yes" },
+    { "match": "background (check|verification)", "answer": "Yes" }
+  ],
+
+  "resume": {
+    "_note": "Path to your resume PDF (RESUME_PATH in .env wins over this). url = a public link to the same PDF, only for forms that ask for a link; leave empty if you have none.",
+    "path": "",
+    "url": ""
+  },
+
+  "search": {
+    "_note": "What to search for. Naukri location is the word Naukri uses in its URLs (bangalore, hyderabad, pune, ...). LinkedIn location must be one of: India, Bengaluru, Hyderabad, Pune (for another city add its geoId to the GEO map in linkedin/apply.js, see docs/profile.md).",
+    "naukri": [
+      { "keywords": "node js developer", "location": "bangalore", "pages": 2 },
+      { "keywords": "nestjs", "location": "bangalore", "pages": 1 },
+      { "keywords": "backend developer node js", "location": "bangalore", "pages": 1 },
+      { "keywords": "node js developer", "remote": true, "pages": 1 }
+    ],
+    "linkedin": [
+      { "set": 1, "keywords": "Node.js backend developer", "location": "Bengaluru" },
+      { "set": 1, "keywords": "Node.js backend developer", "location": "India", "remote": true },
+      { "set": 2, "keywords": "NestJS", "location": "Bengaluru" },
+      { "set": 2, "keywords": "Full stack developer Node.js React", "location": "Bengaluru" }
+    ],
+    "filter": {
+      "_note": "Regular expressions (case-insensitive). goodTitle: a job title must match this (or its tags must match coreStack). badTitle: a title that matches is dropped. offStack: a job whose description centres on one of these is dropped. A job whose experience range starts above maxYears (too senior) or ends below minYears (too junior) is dropped.",
+      "goodTitle": "node|nest|mern|backend|back end|back-end|full ?stack|javascript|typescript|express|\\bsde\\b|software (development )?engineer|software developer",
+      "badTitle": "junior|\\bjr\\b|fresher|trainee|intern\\b|new grad|entry.level|principal|architect|director|manager|\\bhead\\b|\\bjava\\b(?!\\s*script)|spring|\\.net|dot ?net|c#|python|django|php|laravel|angular|vue|golang|ruby|android|\\bios\\b|flutter|devops|\\bqa\\b|tester|data scien|data engineer|machine learning|salesforce|\\bsap\\b|wordpress|shopify",
+      "coreStack": "node|nest|express|mern",
+      "offStack": ["java", "python", ".net", "php", "golang"],
+      "minYears": 2,
+      "maxYears": 6
+    }
+  }
+}

@@ -1,0 +1,33 @@
+---
+description: Setup, run and safety rules for jobhunter-ai (job-application helper that drives the user's own Chrome)
+globs:
+alwaysApply: true
+---
+
+# jobhunter-ai: rules for Cursor
+
+The full instructions are in `AGENTS.md` at the repository root. Read it before running anything. The short version follows.
+
+## Never
+- Ask for, read, print or type passwords, OTPs or security codes. Never fill sign-in forms. The user signs in by hand in the tool's Chrome window (`npm run chrome`).
+- Read or copy the Chrome profile folder (`chrome-profile/`), cookies, `.env` secrets or `data/` mail text.
+- Create accounts, or solve or bypass captchas.
+- Invent profile facts (skill years, pay, notice, dates). Ask the user.
+- Run a sending command without the user's explicit OK in this chat: `naukri/apply.js`, `linkedin/apply.js` (without `--dry`), `company-sites/apply.js --auto|--live`, `gmail/* --send`.
+- Raise the `MAX_*` limits, retry after HTTP 403, or work around a LinkedIn warning. Stop for the day instead.
+- Commit `.env`, `profile.json`, `data/`, `chrome-profile/`, resumes, screenshots or logs.
+
+## Setup for a new user (Windows)
+1. `node --version` must print 22+. If not: `winget install OpenJS.NodeJS.LTS`, then open a new terminal.
+2. `powershell -ExecutionPolicy Bypass -File setup.ps1`. All tests must pass.
+3. Fill `profile.json` with the user, following `docs/profile.md`, then remove `"_example": true`. Run `npm run doctor` until it shows no FAIL.
+4. Set `RESUME_PATH` in `.env`.
+5. `npm run chrome`. The user signs in to Naukri, LinkedIn and Gmail themselves.
+6. `npm run login-check`.
+7. Safe first runs: `npm run naukri:search`, `npm run naukri:filter`, `node linkedin/apply.js --set 1 --dry`.
+
+## Daily run
+`npm run chrome`, then `npm run login-check`. Naukri: `npm run naukri:search`, `npm run naukri:filter`, `npm run naukri:apply`. LinkedIn: `node linkedin/apply.js --set 1`, then `npm run linkedin:verify`. Company sites: `npm run sites:collect`, `npm run sites:survey`, `node company-sites/apply.js --auto --preview`, then `--auto`. Afterwards run `npm run pending` and ask the user for the missing answers.
+
+## Code changes
+`lib/answers.js` stays pure and holds no personal values. Add a test to `test/answers.test.js` for every rule change, and keep `npm test` passing.

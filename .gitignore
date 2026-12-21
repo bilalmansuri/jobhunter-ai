@@ -1,0 +1,74 @@
+# ---- Your personal data: NEVER commit any of this ----
+# local settings and your facts
+.env
+.env.*
+!.env.example
+profile.json
+profile.*.json
+!profile.example.json
+
+# everything the tool writes: job lists, application logs, mail text, reports, screenshots, pending questions
+data/
+reports/
+shots/
+*.log
+*.out
+pending-questions*.csv
+*.csv
+
+# the separate Chrome profile (holds your cookies and sign-ins)
+chrome-profile/
+*chrome-profile*/
+Cookies
+Cookies-journal
+Login Data
+Login Data-journal
+Local State
+*.ldb
+
+# resumes and documents
+*.pdf
+*.doc
+*.docx
+*.rtf
+
+# screenshots and images produced by runs
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# databases
+*.db
+*.sqlite
+*.sqlite3
+
+# secrets, keys and tokens of any kind
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+client_secret*.json
+token*.json
+*secret*
+*.secrets
+
+# editor / assistant local files
+.claude/settings.local.json
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# backups and scratch
+*.bak
+*.bak-*
+*.bak.*
+*.tmp
+*.tmp.*
+tmp/
+
+# dependencies
+node_modules/
